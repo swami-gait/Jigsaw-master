@@ -3,7 +3,7 @@
 
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no, maximum-scale=1.0">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no, maximum-scale=1.0, viewport-fit=cover">
     <title>Jigsaw Master</title>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -148,8 +148,22 @@
                 </button>
             </header>
 
+            <div id="tray-bar" class="tray-bar">
+                <span id="tray-summary" class="tray-summary">Tray 0 · Pile 0</span>
+                <button id="draw-piece-btn" class="tray-draw-btn" type="button" title="Draw another piece into the tray">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"
+                        stroke-linejoin="round" aria-hidden="true">
+                        <line x1="12" y1="5" x2="12" y2="19"></line>
+                        <line x1="5" y1="12" x2="19" y2="12"></line>
+                    </svg>
+                    <span id="draw-piece-label">Draw Piece</span>
+                </button>
+            </div>
+
             <div id="canvas-container">
-                <canvas id="puzzle-canvas"></canvas>
+                <div id="canvas-stage">
+                    <canvas id="puzzle-canvas"></canvas>
+                </div>
             </div>
 
             <!-- Zoom Controls -->
@@ -184,7 +198,8 @@
                     <li style="margin-bottom: 10px;"><strong>Magnetic Snapping:</strong> Bring correct neighboring pieces close, and they will snap and group together automatically!</li>
                     <li style="margin-bottom: 10px;"><strong>Peek Eye (<i class="fas fa-eye"></i>):</strong> Press and hold the eye button at the top to preview the completed puzzle.</li>
                     <li style="margin-bottom: 10px;"><strong>Grid Helper (<i class="fas fa-border-all"></i>):</strong> Tap the grid button to toggle a background outline map of where all pieces should go.</li>
-                    <li style="margin-bottom: 10px;"><strong>Shuffle Tray (<i class="fas fa-sync-alt"></i>):</strong> If you have too many pieces stuck underneath each other in the tray, hit shuffle to clean them up.</li>
+                    <li style="margin-bottom: 10px;"><strong>Shuffle Tray (<i class="fas fa-sync-alt"></i>):</strong> Swap the pieces currently in the tray with fresh ones from the pile. Loose pieces already on the board stay where you left them.</li>
+                    <li style="margin-bottom: 10px;"><strong>Draw Piece (+):</strong> The tray automatically keeps 3 available pieces in play and refills as you take them. Tap <em>Draw Piece</em> to pull extra pieces from the pile into the tray whenever you want more choices.</li>
                 </ul>
                 <button id="close-guide-btn" class="primary-btn" style="width: 100%;">Understood! Let's Go!</button>
             </div>

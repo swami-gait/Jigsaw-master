@@ -1,0 +1,4 @@
+# Signing credentials / secrets
+*.jks
+*.keystore
+key.properties
